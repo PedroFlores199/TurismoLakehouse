@@ -4,11 +4,11 @@ table fact_forecast
 		formatString: #,0
 		displayFolder: Indicadores
 
-	measure 'Límite inferior orientativo' = SUM(fact_forecast[lower])
+	measure 'Límite inferior orientativo' = IF(HASONEVALUE(dim_province[province]), SUM(fact_forecast[lower]))
 		formatString: #,0
 		displayFolder: Indicadores
 
-	measure 'Límite superior orientativo' = SUM(fact_forecast[upper])
+	measure 'Límite superior orientativo' = IF(HASONEVALUE(dim_province[province]), SUM(fact_forecast[upper]))
 		formatString: #,0
 		displayFolder: Indicadores
 
@@ -48,7 +48,7 @@ table fact_forecast
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: input_last_month
-		formatString: yyyy-MM-dd
+		formatString: MMMM yyyy
 		annotation UnderlyingDateTimeDataType = Date
 
 	partition fact_forecast = m
@@ -57,6 +57,8 @@ table fact_forecast
 			let
 			    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/PedroFlores199/TurismoLakehouse/main/data/gold/fact_forecast.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Typed = Table.TransformColumnTypes(Headers, {{"province", type text}, {"period_start", type date}, {"predicted_nights", Int64.Type}, {"lower", Int64.Type}, {"upper", Int64.Type}, {"model", type text}, {"input_last_month", type date}}, "en-US")
+			    Typed = Table.TransformColumnTypes(Headers, {{"province", type text}, {"period_start", type date}, {"predicted_nights", Int64.Type}, {"lower", Int64.Type}, {"upper", Int64.Type}, {"model", type text}, {"input_last_month", type date}}, "en-US"),
+			    Seasonal = Table.ReplaceValue(Typed, "seasonal_naive", "Estacional (mismo mes del año anterior)", Replacer.ReplaceValue, {"model"}),
+			    Named = Table.ReplaceValue(Seasonal, "exponential_smoothing", "Suavizado exponencial", Replacer.ReplaceValue, {"model"})
 			in
-			    Typed
+			    Named
