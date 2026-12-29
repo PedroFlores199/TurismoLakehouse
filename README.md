@@ -52,7 +52,7 @@ Captura del 15 de noviembre de 2026. Hoteles: **octubre de 2021 a septiembre de 
 | Pipeline completo dentro de Docker | 31,374 s; mismos recuentos y siete controles superados |
 | Pruebas automáticas | 11 superadas, incluida actualización e inserción en Delta real |
 | Modelo Power BI | Deserializado con TOM: 8 tablas, 9 relaciones, 8 roles |
-| Informe PBIR | 27 archivos validados con los esquemas oficiales de Microsoft |
+| Informe PBIR | 36 archivos validados con los esquemas oficiales de Microsoft |
 | Terraform | Inicializado y validado; sin aplicar recursos |
 
 La previsión compara una base estacional con suavizado exponencial. Separa 36 meses de entrenamiento, 12 de selección/calibración y 12 de prueba. La cobertura observada de los intervalos nominales del 90 % varía entre **58,3 % y 91,7 %**: son orientativos y requieren mejorar su calibración. [Métricas por provincia](data/gold/forecast-metrics.json) · [Idempotencia](docs/pipeline-idempotence.json).
@@ -74,7 +74,9 @@ También: `docker compose --profile etl run --build --rm pipeline`. La primera e
 
 Abrir `powerbi/Turismo.pbip` en Power BI Desktop para Windows. Las consultas M leen los CSV públicos de este repositorio con acceso anónimo; se pueden cambiar por las tablas Gold del despliegue. [Modelo, medidas, RLS y comprobaciones](powerbi/README.md).
 
-**Probado aquí:** Spark y Delta locales, panel web, API, esquema PBIR y lectura del modelo TMDL. **Pendiente de entorno externo:** apertura y renderizado en Power BI Desktop, evaluación DAX/RLS en su motor y ejecución en Azure/Databricks. El panel de las imágenes es la aplicación web; no se presenta como una captura de Power BI.
+![Informe abierto en Power BI Desktop](docs/powerbi/1-resumen.jpg)
+
+**Probado aquí:** Spark y Delta locales, panel web, API, esquema PBIR, y el informe en Power BI Desktop: carga de datos, cuatro páginas, medidas y un rol provincial. **Pendiente de entorno externo:** publicación en el servicio de Power BI y ejecución en Azure/Databricks. La imagen de arriba es de Power BI Desktop; la del principio es la aplicación web.
 
 La infraestructura está preparada, sin recursos activos ni cargos. [Despliegue y limpieza](docs/deployment.md) · [Estimación de costes](docs/costs.md). `allow_billable_resources=false` bloquea la activación accidental y el disparador mensual está deshabilitado.
 

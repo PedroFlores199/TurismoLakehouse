@@ -1,7 +1,15 @@
 table fact_markets_annual
 
-	measure 'Gasto regional por país' = SUM(fact_markets_annual[spend_eur])
+	measure 'Gasto regional por país' = CALCULATE(SUM(fact_markets_annual[spend_eur]), KEEPFILTERS(fact_markets_annual[country] <> "Total"))
 		formatString: #,0 €
+		displayFolder: Indicadores
+
+	measure 'Gasto internacional anual' = CALCULATE(SUM(fact_markets_annual[spend_eur]), fact_markets_annual[country] = "Total")
+		formatString: #,0 €
+		displayFolder: Indicadores
+
+	measure 'Cuota sobre el gasto total' = DIVIDE([Gasto regional por país], [Gasto internacional anual])
+		formatString: 0.0%
 		displayFolder: Indicadores
 
 	column region

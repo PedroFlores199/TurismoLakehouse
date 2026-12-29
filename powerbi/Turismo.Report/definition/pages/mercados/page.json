@@ -4,5 +4,38 @@
   "displayName": "Mercados · Andalucía",
   "displayOption": "FitToPage",
   "height": 800,
-  "width": 1440
+  "width": 1440,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F6'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "v01",
+      "target": "v06",
+      "type": "NoFilter"
+    }
+  ]
 }

@@ -4,5 +4,43 @@
   "displayName": "Resumen ejecutivo",
   "displayOption": "FitToPage",
   "height": 800,
-  "width": 1440
+  "width": 1440,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F6'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "v01",
+      "target": "v08",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v02",
+      "target": "v09",
+      "type": "NoFilter"
+    }
+  ]
 }

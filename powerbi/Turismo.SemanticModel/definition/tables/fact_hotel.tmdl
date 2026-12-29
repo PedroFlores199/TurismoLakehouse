@@ -28,6 +28,10 @@ table fact_hotel
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Indicadores
 
+	measure 'Pernoctaciones observadas último año' = VAR UltimoMes = CALCULATE(MAX(fact_hotel[period_start]), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_year)) RETURN IF(MAX(dim_date[date]) > EDATE(UltimoMes, -12), [Pernoctaciones])
+		formatString: #,0
+		displayFolder: Indicadores
+
 	measure 'Observaciones sin viajeros extranjeros' = COUNTROWS(FILTER(fact_hotel, ISBLANK(fact_hotel[travelers_foreign])))
 		formatString: 0
 		displayFolder: Indicadores

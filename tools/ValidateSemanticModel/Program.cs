@@ -15,5 +15,5 @@ foreach (var role in model.Roles)
     foreach (var tableName in new[] { "fact_markets_annual", "fact_region_monthly" })
         if (role.TablePermissions.Find(tableName)?.FilterExpression != "FALSE()") throw new InvalidOperationException("Regional data must not bypass a provincial role.");
 }
-if (model.Tables.Sum(table => table.Measures.Count) != 15) throw new InvalidOperationException("Missing analytical measures.");
+if (model.Tables.Sum(table => table.Measures.Count) != 18) throw new InvalidOperationException("Missing analytical measures.");
 Console.WriteLine($"Semantic model validated: {database.Model.Tables.Count} tables, {database.Model.Relationships.Count} relationships, {database.Model.Roles.Count} province roles.");

@@ -1,6 +1,6 @@
 table fact_housing
 
-	measure 'Viviendas turísticas última observación' = VAR LastDate = MAX(fact_housing[period_start]) RETURN CALCULATE(SUM(fact_housing[homes]), fact_housing[period_start] = LastDate)
+	measure 'Viviendas turísticas última observación' = VAR UltimaObservacion = MAX(fact_housing[period_start]) RETURN CALCULATE(SUM(fact_housing[homes]), fact_housing[period_start] = UltimaObservacion)
 		formatString: #,0
 		displayFolder: Indicadores
 

@@ -1,28 +1,31 @@
 {
-  "name": "Turismo verde",
+  "name": "Turismo",
   "dataColors": [
-    "#17541f",
-    "#3f8650",
-    "#79ac83",
-    "#b0cdb5",
-    "#456d80",
-    "#bd9752"
+    "#0B5A60",
+    "#50969C",
+    "#9CC7CA",
+    "#BD9752",
+    "#456D80",
+    "#D9A876"
   ],
-  "background": "#ffffff",
-  "foreground": "#252b2d",
-  "tableAccent": "#17541f",
+  "background": "#FFFFFF",
+  "foreground": "#243334",
+  "tableAccent": "#0B5A60",
   "textClasses": {
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 12
+      "fontSize": 10,
+      "color": "#243334"
     },
     "title": {
-      "fontFace": "Segoe UI",
-      "fontSize": 18
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#627778"
     },
     "callout": {
-      "fontFace": "Segoe UI",
-      "fontSize": 28
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#0B5A60"
     }
   }
 }
